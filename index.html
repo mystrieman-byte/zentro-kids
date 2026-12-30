@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6254d9">
+<meta name="description" content="ZENTRO Kids — spelenderwijs leren rekenen, Nederlands en Engels.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>ZENTRO Kids — Leren is een avontuur!</title>
+<style>
+:root{--ink:#24304a;--muted:#69758e;--purple:#6558d9;--purple2:#887cf0;--blue:#5bbce9;--yellow:#ffd66b;--green:#69c99b;--pink:#ff8db5;--paper:#f7f8ff;--white:#fff;--line:#e6e9f5}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#edf0ff 0,#f9faff 360px,#fff 100%);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,select{font:inherit}button{cursor:pointer}.shell{max-width:1080px;margin:auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}.brand{display:flex;align-items:center;gap:10px;font-weight:950;letter-spacing:.5px;font-size:21px}.brandmark{width:42px;height:42px;border-radius:15px;background:linear-gradient(135deg,#7166eb,#a18cf6);display:grid;place-items:center;color:#fff;font-size:23px;box-shadow:0 6px 16px #7166eb44}
+.lang{border:1px solid #dfe3f4;background:#fff;color:var(--ink);border-radius:12px;padding:8px 12px;font-weight:750}
+.hero{background:linear-gradient(120deg,#6658dc,#8b78ed);color:#fff;border-radius:28px;padding:28px 30px;display:grid;grid-template-columns:1.2fr .8fr;gap:15px;align-items:center;box-shadow:0 15px 35px #6658dc25;overflow:hidden}
+.kicker{font-size:12px;letter-spacing:1.7px;font-weight:900;opacity:.85}.hero h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:8px 0}.hero p{margin:0;max-width:520px;color:#f0edff}.hero-art{font-size:90px;text-align:center;filter:drop-shadow(0 10px 8px #3c2c8a55)}
+.agebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:20px 0}.agebar label{font-weight:800}.agebar select{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink)}
+.section-title{display:flex;justify-content:space-between;align-items:end;margin:25px 0 12px}.section-title h2{margin:0;font-size:24px}.section-title p{margin:3px 0 0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tile{background:#fff;border:1px solid var(--line);border-radius:21px;padding:18px;box-shadow:0 7px 20px #2c37610a;display:flex;flex-direction:column;min-height:205px}.tile .emoji{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;font-size:32px;margin-bottom:12px}.math .emoji{background:#fff3ce}.dutch .emoji{background:#e2f5ff}.english .emoji{background:#ffe5ef}.tile h3{margin:0 0 4px;font-size:19px}.tile p{margin:0 0 15px;color:var(--muted);font-size:14px;flex:1}
+.btn{border:0;border-radius:13px;background:var(--purple);color:white;padding:11px 15px;font-weight:850;box-shadow:0 5px 12px #6558d933}.btn:hover{filter:brightness(1.07)}.btn.alt{background:#eae8ff;color:#5145c4;box-shadow:none}.btn:disabled{opacity:.5;cursor:not-allowed}
+.activity{margin:22px 0 30px;border:1px solid var(--line);border-radius:23px;background:#fff;padding:22px;box-shadow:0 8px 25px #2c37610a}.activity-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.activity h2{margin:0}.quiet{color:var(--muted)}.question{font-size:clamp(25px,4vw,36px);font-weight:950;margin:20px 0 14px;text-align:center}.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:520px;margin:0 auto}.answer{border:2px solid #e6e8f5;background:#fafaff;border-radius:15px;padding:14px;font-weight:850;color:var(--ink);font-size:19px}.answer:hover{border-color:var(--purple2);background:#f2f0ff}.answer.good{border-color:#5ac58e;background:#e8fff2}.answer.bad{border-color:#f08aa2;background:#fff0f3}.feedback{text-align:center;font-size:18px;font-weight:850;min-height:32px;margin:14px}.activity-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.hidden{display:none!important}.progress{height:9px;background:#eef0fa;border-radius:10px;overflow:hidden;margin:12px 0}.progress span{height:100%;display:block;background:linear-gradient(90deg,#6d61e2,#55c4d9);width:0;transition:width .2s}
+footer{padding:10px 0 28px;color:#8992a8;font-size:12px;text-align:center}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding:24px}.hero-art{display:none}.grid{grid-template-columns:1fr}.tile{min-height:unset}.section-title{align-items:start;flex-direction:column}.activity{padding:16px}.answers{gap:8px}.answer{padding:12px 8px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div class="brand"><div class="brandmark">Z</div><span>ZENTRO <span style="color:#7166df">KIDS</span></span></div><button class="lang" id="languageToggle">EN 🇬🇧</button></header>
+<section class="hero"><div><div class="kicker" data-nl="LEREN WORDT EEN AVONTUUR" data-en="LEARNING IS AN ADVENTURE">LEREN WORDT EEN AVONTUUR</div><h1 data-nl="Speel, ontdek<br>en groei!" data-en="Play, explore<br>and grow!">Speel, ontdek<br>en groei!</h1><p data-nl="Kleine spelletjes, grote ontdekkingen. Oefen rekenen, Nederlands en Engels op jouw eigen tempo." data-en="Little games, big discoveries. Practise maths, Dutch and English at your own pace.">Kleine spelletjes, grote ontdekkingen. Oefen rekenen, Nederlands en Engels op jouw eigen tempo.</p></div><div class="hero-art" aria-hidden="true">🚀📚⭐</div></section>
+<div class="agebar"><label for="age" data-nl="Kies je leeftijd:" data-en="Choose your age:">Kies je leeftijd:</label><select id="age"><option value="young">4–6 jaar</option><option value="middle" selected>7–9 jaar</option><option value="older">10–12 jaar</option></select><span class="quiet" id="levelHint">Oefeningen voor 7–9 jaar</span></div>
+<div class="section-title"><div><h2 data-nl="Wat wil je oefenen?" data-en="What would you like to practise?">Wat wil je oefenen?</h2><p data-nl="Kies een wereld en begin met spelen." data-en="Choose a world and start playing.">Kies een wereld en begin met spelen.</p></div></div>
+<div class="grid">
+<article class="tile math"><div class="emoji">🔢</div><h3 data-nl="Rekenen" data-en="Maths">Rekenen</h3><p data-nl="Tel, reken en ontdek getallen." data-en="Count, calculate and explore numbers.">Tel, reken en ontdek getallen.</p><button class="btn" onclick="begin('math')" data-nl="Start rekenen" data-en="Start maths">Start rekenen</button></article>
+<article class="tile dutch"><div class="emoji">📝</div><h3 data-nl="Nederlands" data-en="Dutch">Nederlands</h3><p data-nl="Leer woorden en herken letters." data-en="Learn words and recognise letters.">Leer woorden en herken letters.</p><button class="btn" onclick="begin('dutch')" data-nl="Start Nederlands" data-en="Start Dutch">Start Nederlands</button></article>
+<article class="tile english"><div class="emoji">🌍</div><h3 data-nl="Engels" data-en="English">Engels</h3><p data-nl="Ontdek Engelse woorden en betekenissen." data-en="Discover English words and meanings.">Ontdek Engelse woorden en betekenissen.</p><button class="btn" onclick="begin('english')" data-nl="Start Engels" data-en="Start English">Start Engels</button></article>
+</div>
+<section class="activity hidden" id="activity" aria-live="polite">
+<div class="activity-head"><div><div class="quiet" id="subjectLabel">REKENEN</div><h2 id="roundLabel">Vraag 1 van 5</h2></div><button class="btn alt" onclick="closeActivity()" data-nl="Terug" data-en="Back">Terug</button></div>
+<div class="progress"><span id="progressBar"></span></div>
+<div class="question" id="question"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback"></div><div class="activity-actions"><button class="btn hidden" id="nextBtn" onclick="nextQuestion()" data-nl="Volgende vraag" data-en="Next question">Volgende vraag</button></div>
+</section>
+<footer>© <span id="year"></span> ZENTRO Kids · <span data-nl="Een veilige oefenplek: geen account nodig en geen gegevens worden verstuurd." data-en="A safe practice space: no account needed and no data is sent.">Een veilige oefenplek: geen account nodig en geen gegevens worden verstuurd.</span></footer>
+</div>
+<script>
+let lang='nl',subject='',items=[],index=0,score=0,locked=false;
+const $=id=>document.getElementById(id);
+$('year').textContent=new Date().getFullYear();
+function tr(nl,en){return lang==='nl'?nl:en}
+function setLanguage(){document.documentElement.lang=lang;document.querySelectorAll('[data-nl]').forEach(el=>{el.innerHTML=el.dataset[lang]});$('languageToggle').textContent=lang==='nl'?'EN 🇬🇧':'NL 🇳🇱';}
+$('languageToggle').addEventListener('click',()=>{lang=lang==='nl'?'en':'nl';setLanguage();if(! $('activity').classList.contains('hidden') && items.length)renderQuestion();});
+function level(){return $('age').value}
+$('age').addEventListener('change',()=>{$('levelHint').textContent=level()==='young'?tr('Oefeningen voor 4–6 jaar','Activities for ages 4–6'):level()==='middle'?tr('Oefeningen voor 7–9 jaar','Activities for ages 7–9'):tr('Oefeningen voor 10–12 jaar','Activities for ages 10–12')});
+const vocab={
+ dutch:[['🐶','hond','hond'],['🍎','appel','appel'],['☀️','zon','zon'],['🚲','fiets','fiets'],['🐱','kat','kat'],['🌳','boom','boom'],['🏠','huis','huis'],['🐟','vis','vis'],['📚','boek','boek'],['🌼','bloem','bloem']],
+ english:[['🐶','dog','hond'],['🍎','apple','appel'],['☀️','sun','zon'],['🚲','bicycle','fiets'],['🐱','cat','kat'],['🌳','tree','boom'],['🏠','house','huis'],['🐟','fish','vis'],['📚','book','boek'],['🌼','flower','bloem']]
+};
+function makeMath(){
+ let out=[],l=level();
+ for(let i=0;i<5;i++){
+  let a,b,op,ans;
+  if(l==='young'){a=rand(1,5);b=rand(1,5);op='+';ans=a+b;}
+  else if(l==='middle'){op=Math.random()<.5?'+':'−';a=rand(2,20);b=rand(1,12);if(op==='−'&&b>a)[a,b]=[b,a];ans=op==='+'?a+b:a-b;}
+  else {let mode=rand(0,2);if(mode===0){a=rand(12,99);b=rand(11,99);op='+';ans=a+b;}else if(mode===1){a=rand(20,99);b=rand(2,19);if(b>a)[a,b]=[b,a];op='−';ans=a-b;}else{a=rand(2,12);b=rand(2,12);op='×';ans=a*b;}}
+  out.push({q:`${a} ${op} ${b} = ?`,a:ans,opts:options(ans)});
+ }
+ return out;
+}
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function options(answer){let s=new Set([answer]);while(s.size<4){let d=rand(-Math.max(3,Math.ceil(answer*.25)),Math.max(3,Math.ceil(answer*.25)));s.add(Math.max(0,answer+d));}return [...s].sort(()=>Math.random()-.5)}
+function makeWords(which){
+ let list=vocab[which].slice().sort(()=>Math.random()-.5).slice(0,5);
+ return list.map(([emoji,word,meaning])=>{let correct=which==='english'?meaning:word;let pool=vocab[which].map(x=>which==='english'?x[2]:x[1]).filter(x=>x!==correct);let opts=[correct,...pool.sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);return {q:which==='english'?`${emoji}  ${word}`:`${emoji}  ${tr('Welk woord past?','Which word is shown?')}`,a:correct,opts};});
+}
+function begin(which){subject=which;index=0;score=0;items=which==='math'?makeMath():makeWords(which);$('activity').classList.remove('hidden');$('subjectLabel').textContent=which==='math'?tr('REKENEN','MATHS'):which==='dutch'?'NEDERLANDS':'ENGLISH';renderQuestion();$('activity').scrollIntoView({behavior:'smooth',block:'start'});}
+function renderQuestion(){locked=false;$('feedback').textContent='';$('nextBtn').classList.add('hidden');$('roundLabel').textContent=tr(`Vraag ${index+1} van ${items.length}`,`Question ${index+1} of ${items.length}`);$('progressBar').style.width=(index/items.length*100)+'%';let item=items[index];$('question').textContent=item.q;$('answers').innerHTML='';item.opts.forEach(opt=>{let b=document.createElement('button');b.className='answer';b.textContent=opt;b.onclick=()=>choose(b,opt);$('answers').appendChild(b);});}
+function choose(button,value){if(locked)return;locked=true;let correct=String(value)===String(items[index].a);if(correct)score++;[...$('answers').children].forEach(b=>{if(String(b.textContent)===String(items[index].a))b.classList.add('good');else if(b===button)b.classList.add('bad');b.disabled=true;});$('feedback').textContent=correct?tr('Super gedaan! ⭐','Great job! ⭐'):tr(`Goed geprobeerd! Het juiste antwoord is ${items[index].a}.`,`Nice try! The correct answer is ${items[index].a}.`);$('nextBtn').classList.remove('hidden');$('nextBtn').textContent=index===items.length-1?tr('Bekijk resultaat','See results'):tr('Volgende vraag','Next question');}
+function nextQuestion(){index++;if(index>=items.length){$('progressBar').style.width='100%';$('question').textContent=tr(`Je hebt ${score} van de ${items.length} goed!` ,`You got ${score} out of ${items.length} right!`);$('answers').innerHTML='<div style="grid-column:1/-1;font-size:54px">🏆 ⭐ 🎉</div>'; $('feedback').textContent=score===5?tr('Fantastisch! Alles goed!','Fantastic! Perfect score!'):tr('Goed geoefend. Probeer het nog eens!','Good practice. Have another go!');$('nextBtn').classList.add('hidden');return;}renderQuestion();}
+function closeActivity(){$('activity').classList.add('hidden');}
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

@@ -1,0 +1,9 @@
+{
+  "name": "ZENTRO Kids",
+  "short_name": "ZENTRO Kids",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f8ff",
+  "theme_color": "#6558d9",
+  "description": "Spelenderwijs rekenen, Nederlands en Engels leren."
+}
